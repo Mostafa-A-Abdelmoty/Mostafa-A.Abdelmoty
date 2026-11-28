@@ -1,0 +1,561 @@
+/* =========================================================
+   PORTFOLIO INTERACTIONS
+   Load AFTER every other stylesheet on every HTML page.
+========================================================= */
+
+/* Shared color tokens: every page uses the same theme. */
+:root[data-theme="light"] { color-scheme: light; }
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --color-background: #111315;
+    --color-surface: #1A1D20;
+    --color-section: #202428;
+    --color-section-dark: #2A3036;
+    --color-primary: #F1F3F5;
+    --color-accent: #AEB7C0;
+    --color-accent-dark: #D9DEE3;
+    --color-accent-light: #707A84;
+    --color-text: #E1E5E8;
+    --color-text-muted: #AAB2BA;
+    --color-muted: #818B95;
+    --color-border: #343B42;
+    --shadow-soft: 0 4px 14px rgba(0, 0, 0, 0.22);
+    --shadow-card: 0 18px 38px rgba(0, 0, 0, 0.34);
+}
+
+html { color-scheme: light; }
+:root[data-theme="dark"] html { color-scheme: dark; }
+body {
+    background-color: var(--color-background);
+    color: var(--color-primary);
+    transition: background-color .25s ease, color .25s ease;
+}
+
+/* These page wrappers used to have separate backgrounds. */
+.main-panel,
+.experience-page,
+.project-page,
+.visit-details {
+    background-color: var(--color-background);
+    color: var(--color-primary);
+}
+.main-panel {
+    background: linear-gradient(180deg, var(--color-background) 0%, var(--color-background) 55%, var(--color-section-dark) 100%);
+}
+
+/* Theme-aware surfaces on portfolio, experience, visit and project pages. */
+.project-nav,
+.project-hero,
+.project-content,
+.project-navigation,
+.experience-page-nav,
+.experience-page-header,
+.visits-collection,
+.experience-entries,
+.visit-hero,
+.visit-section,
+.technical-topic {
+    background-color: transparent;
+    color: var(--color-primary);
+}
+
+.project-facts,
+.project-step,
+.visit-card,
+.empty-experience,
+.visit-information,
+.gallery-placeholder,
+.project-cover-placeholder {
+    background-color: var(--color-surface);
+    color: var(--color-primary);
+    border-color: var(--color-border);
+}
+
+.status-dot { background-color: var(--color-accent-dark); }
+.projects-footer { border-top-color: var(--color-border); }
+
+/* =========================================================
+   HEADER CONTROLS + INLINE NAVIGATION
+   The hamburger reveals links in the same header row.
+   It never opens a dropdown or a vertical popover.
+========================================================= */
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 15px;
+    min-width: 0;
+    max-width: calc(100% - 75px);
+    margin-left: auto;
+}
+
+.navbar .links {
+    display: flex;
+    align-items: center;
+    position: static;
+    min-width: 0;
+}
+
+/* The theme control shows both icon and action label while the menu is closed. */
+.theme-toggle {
+    width: auto;
+    min-width: 96px;
+    height: 42px;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 0 13px;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: var(--color-surface);
+    color: var(--color-primary);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: width .28s ease, min-width .28s ease, padding .28s ease,
+        gap .28s ease, color .25s ease, background-color .25s ease,
+        border-color .25s ease, transform .25s ease;
+}
+
+.theme-toggle:hover {
+    transform: translateY(-2px);
+    background: var(--color-section);
+}
+
+.theme-toggle-icon {
+    flex: 0 0 auto;
+    font-size: 20px;
+    line-height: 1;
+}
+
+.theme-toggle-label {
+    display: inline-block;
+    max-width: 60px;
+    overflow: hidden;
+    opacity: 1;
+    font: 700 11px/1 var(--font-body);
+    letter-spacing: .6px;
+    transition: max-width .25s ease, opacity .2s ease;
+}
+
+/* When navigation expands, the theme control becomes icon-only. */
+.navbar.is-menu-open .theme-toggle {
+    width: 42px;
+    min-width: 42px;
+    padding: 0;
+    gap: 0;
+}
+
+.navbar.is-menu-open .theme-toggle-label {
+    max-width: 0;
+    opacity: 0;
+}
+
+.theme-toggle:focus-visible,
+.menu-toggle:focus-visible,
+.about-toggle:focus-visible,
+.back-to-top:focus-visible,
+.site-home-link:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+}
+
+/* Project header actions are kept in one aligned row. */
+.project-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    min-width: 0;
+}
+
+.project-nav-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-left: auto;
+    min-width: 0;
+}
+
+.project-nav-actions .back-link { white-space: nowrap; }
+.project-nav-actions .theme-toggle { margin-left: 2px; }
+
+/* Home link is generated only on internal pages, never on index.html. */
+.site-home-link {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 0 13px;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: var(--color-surface);
+    color: var(--color-primary);
+    text-decoration: none;
+    font: 700 10px/1 var(--font-body);
+    letter-spacing: .8px;
+    white-space: nowrap;
+    transition: background-color .2s ease, color .2s ease,
+        border-color .2s ease, transform .2s ease;
+}
+
+.site-home-link:hover {
+    transform: translateY(-2px);
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-background);
+}
+
+.site-home-link--floating {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1000;
+    box-shadow: var(--shadow-card);
+}
+
+.theme-toggle--floating {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    box-shadow: var(--shadow-card);
+}
+
+/* Hamburger stays visible on desktop too. */
+.menu-toggle {
+    order: 2;
+    width: 42px;
+    min-width: 42px;
+    height: 42px;
+    display: inline-flex;
+    flex: 0 0 42px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    padding: 0;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-surface);
+    color: var(--color-primary);
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    width: 19px;
+    height: 2px;
+    display: block;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform .28s ease, opacity .2s ease, width .2s ease;
+}
+
+.menu-toggle span:nth-child(2) { width: 14px; }
+
+/* Desktop: links unfold horizontally IN PLACE, between theme and hamburger. */
+.navbar .links ul {
+    order: 1;
+    position: static;
+    width: max-content;
+    max-width: 0;
+    min-width: 0;
+    display: flex;
+    flex: 0 1 auto;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 2px;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+    border: 0 solid var(--color-border);
+    border-radius: 9px;
+    background: transparent;
+    box-shadow: none;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateX(8px);
+    transition: max-width .34s cubic-bezier(.2,.75,.25,1),
+        opacity .2s ease, transform .34s ease, visibility .2s ease,
+        padding .34s ease, border-width .34s ease;
+}
+
+.navbar.is-menu-open .links ul {
+    max-width: min(620px, calc(100vw - 270px));
+    padding: 4px;
+    border-width: 1px;
+    background: var(--color-surface);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(0);
+}
+
+.navbar .links ul::before { display: none !important; }
+.navbar .links ul li {
+    width: auto;
+    flex: 0 0 auto;
+}
+.navbar .links ul li:not(:last-child)::after {
+    display: none !important;
+    content: none !important;
+}
+
+.navbar .links ul li a {
+    display: block;
+    width: auto;
+    padding: 9px 10px;
+    border-radius: 6px;
+    color: var(--color-text);
+    background: transparent;
+    font-size: 11px;
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+    transform: none;
+    transition: background-color .2s ease, color .2s ease;
+}
+
+.navbar .links ul li a:hover,
+.navbar .links ul li a:focus-visible,
+.navbar .links ul li a[aria-current="location"] {
+    color: var(--color-primary);
+    background: var(--color-section);
+    transform: none;
+    box-shadow: none;
+}
+
+.navbar.is-menu-open .menu-toggle span:first-child { transform: translateY(7px) rotate(45deg); }
+.navbar.is-menu-open .menu-toggle span:nth-child(2) { opacity: 0; }
+.navbar.is-menu-open .menu-toggle span:last-child { transform: translateY(-7px) rotate(-45deg); }
+
+/* About: Read more / Read less. */
+.about-more {
+    display: grid;
+    grid-template-rows: 0fr;
+    margin-top: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: grid-template-rows .45s cubic-bezier(.2,.75,.25,1), opacity .3s ease, margin-top .3s ease, visibility .3s ease;
+}
+.about-more-inner { min-height: 0; overflow: hidden; }
+.about-description.is-expanded .about-more {
+    grid-template-rows: 1fr;
+    margin-top: 10px;
+    opacity: 1;
+    visibility: visible;
+}
+.about-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+    padding: 11px 16px;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    background: var(--color-surface);
+    color: var(--color-primary);
+    font: 700 11px/1 var(--font-body);
+    letter-spacing: .8px;
+    cursor: pointer;
+    transition: color .25s ease, background-color .25s ease, border-color .25s ease, transform .25s ease;
+}
+.about-toggle:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: var(--color-background);
+}
+.about-toggle-icon { display: inline-block; font-size: 15px; transition: transform .25s ease; }
+.about-description.is-expanded .about-toggle-icon { transform: rotate(135deg); }
+
+/* Scroll reveal. */
+.reveal-on-scroll {
+    opacity: 0;
+    translate: 0 20px;
+    transition: opacity .65s ease var(--reveal-delay, 0ms), translate .65s cubic-bezier(.2,.7,.2,1) var(--reveal-delay, 0ms);
+}
+.reveal-on-scroll.is-visible { opacity: 1; translate: 0 0; }
+
+/* Back to top. */
+.back-to-top {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 100;
+    width: 46px;
+    height: 46px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    background: var(--color-primary);
+    color: var(--color-background);
+    box-shadow: var(--shadow-card);
+    font: 22px/1 var(--font-body);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    translate: 0 10px;
+    transition: opacity .25s ease, visibility .25s ease, translate .25s ease, background-color .25s ease;
+}
+.back-to-top.is-visible { opacity: 1; visibility: visible; pointer-events: auto; translate: 0 0; }
+.back-to-top:hover { background: var(--color-accent-dark); color: var(--color-background); }
+
+/* Contrast fixes for the original hover treatments in dark mode. */
+:root[data-theme="dark"] .experience-card:hover,
+:root[data-theme="dark"] .contact-card:hover { background: var(--color-section-dark); }
+:root[data-theme="dark"] .experience-card:hover h3,
+:root[data-theme="dark"] .experience-card:hover p,
+:root[data-theme="dark"] .experience-card:hover .experience-category,
+:root[data-theme="dark"] .experience-card:hover .experience-number,
+:root[data-theme="dark"] .experience-card:hover .experience-card-footer,
+:root[data-theme="dark"] .contact-card:hover .contact-label,
+:root[data-theme="dark"] .contact-card:hover h3,
+:root[data-theme="dark"] .contact-card:hover p,
+:root[data-theme="dark"] .contact-card:hover .contact-arrow { color: var(--color-primary); }
+:root[data-theme="dark"] .experience-card:hover .experience-arrow,
+:root[data-theme="dark"] .contact-card:hover .contact-icon {
+    background: var(--color-primary);
+    color: var(--color-background);
+}
+:root[data-theme="dark"] .experience-card:hover .experience-card-footer { border-color: var(--color-border); }
+
+@media (max-width: 767px) {
+    /* Keep all controls in the header. The links unfold as horizontal chips
+       on the next line when phone width is too narrow for a single row. */
+    .navbar .container {
+        position: relative;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        row-gap: 8px;
+    }
+
+    .navbar .nav-actions,
+    .navbar .links {
+        display: contents;
+    }
+
+    .navbar .logo { order: 0; }
+
+    .navbar .theme-toggle {
+        order: 1;
+        min-width: 96px;
+        margin-left: auto;
+    }
+
+    .navbar.is-menu-open .theme-toggle {
+        width: 42px;
+        min-width: 42px;
+        padding: 0;
+    }
+
+    .navbar .menu-toggle {
+        order: 2;
+        display: inline-flex;
+    }
+
+    .navbar .links ul,
+    .navbar .links ul.nav-menu {
+        order: 3;
+        position: static !important;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        flex: 1 0 100%;
+        display: flex !important;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        max-height: 0;
+        overflow: hidden;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(-5px);
+        transition: max-height .3s ease, opacity .2s ease,
+            transform .3s ease, visibility .2s ease, padding .3s ease;
+    }
+
+    .navbar.is-menu-open .links ul,
+    .navbar.is-menu-open .links ul.nav-menu {
+        max-height: 150px;
+        margin-top: 4px;
+        padding: 5px 0 2px;
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+    }
+
+    .navbar .links ul::before { display: none !important; }
+    .navbar .links ul li {
+        width: auto;
+        flex: 0 0 auto;
+    }
+    .navbar .links ul li:not(:last-child)::after {
+        display: none !important;
+        content: none !important;
+    }
+    .navbar .links ul li a {
+        display: block;
+        width: auto;
+        padding: 8px 10px;
+        border: 1px solid var(--color-border);
+        border-radius: 999px;
+        background: var(--color-surface);
+        color: var(--color-text);
+        font-size: 10px;
+        line-height: 1;
+        white-space: nowrap;
+        transform: none;
+        box-shadow: none;
+    }
+    .navbar .links ul li a:hover,
+    .navbar .links ul li a:focus-visible,
+    .navbar .links ul li a[aria-current="location"] {
+        padding: 8px 10px;
+        background: var(--color-section);
+        color: var(--color-primary);
+        transform: none;
+        box-shadow: none;
+    }
+
+    .navbar.is-menu-open .menu-toggle span:first-child { transform: translateY(7px) rotate(45deg); }
+    .navbar.is-menu-open .menu-toggle span:nth-child(2) { opacity: 0; }
+    .navbar.is-menu-open .menu-toggle span:last-child { transform: translateY(-7px) rotate(-45deg); }
+
+    .back-to-top { right: 16px; bottom: 16px; width: 42px; height: 42px; }
+    .theme-toggle--floating { top: 14px; right: 14px; }
+    .project-nav-inner { gap: 10px; flex-wrap: wrap; }
+    .project-nav-actions { gap: 8px; }
+    .project-nav-actions .back-link { font-size: 11px; }
+    .site-home-link { min-height: 36px; padding: 0 10px; font-size: 9px; }
+    .site-home-link--floating { top: 14px; left: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .about-more, .about-toggle, .theme-toggle, .menu-toggle span,
+    .navbar .links ul, .reveal-on-scroll, .back-to-top { transition: none !important; }
+    .reveal-on-scroll { opacity: 1; translate: none; }
+}

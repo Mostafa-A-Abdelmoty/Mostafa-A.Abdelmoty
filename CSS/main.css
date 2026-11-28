@@ -1,80 +1,9 @@
-:root {
-    /* BACKGROUND & SURFACES */
-    --color-background: #F5F5F5;
-    --color-surface: #FFFFFF;
-    --color-section: #EAEAEA;
-    --color-section-dark: #DCDCDC;
-
-    /* PRIMARY COLORS */
-    --color-primary: #171717;
-    --color-accent: #555555;
-    --color-accent-dark: #292929;
-    --color-accent-light: #C8C8C8;
-
-    /* TEXT COLORS */
-    --color-text: #333333;
-    --color-text-muted: #707070;
-    --color-muted: #929292;
-
-    /* BORDERS */
-    --color-border: #D8D8D8;
-
-    /* TYPOGRAPHY */
-    --font-body: 'DM Sans', sans-serif;
-    --font-heading: 'Oswald', sans-serif;
-    --font-accent: 'Playfair Display', serif;
-
-    /* LAYOUT */
-    --container-width: 1170px;
-
-    /* SHADOWS */
-    --shadow-soft: 0 4px 10px rgba(0, 0, 0, 0.06);
-    --shadow-card: 0 15px 30px rgba(0, 0, 0, 0.10);
-}
-
-
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-html,
-body {
-    width: 100%;
-    min-height: 100%;
-    overflow-x: hidden;
-    font-family: var(--font-body);
-    color: var(--color-primary);
-    background: var(--color-background);
-}
-
-::selection {
-    background-color: var(--color-accent-light);
-    color: var(--color-primary);
-}
-
-::-moz-selection {
-    background-color: var(--color-accent-light);
-    color: var(--color-primary);
-}
-
-.container {
-    width: 100%;
-    max-width: var(--container-width);
-    padding: 0 15px;
-    margin-left: auto;
-    margin-right: auto;
-}
+/* FULL PORTFOLIO PAGE WRAPPER */
 
 .main-panel {
     width: 100%;
     min-height: 100vh;
-    background: linear-gradient(180deg, var(--color-background) 0%, #F0F5EF 55%, var(--color-section-dark) 100%);
+    background: linear-gradient(180deg, var(--color-background) 0%, var(--color-background) 55%, var(--color-section-dark) 100%);
     display: flex;
     flex-direction: column;
 }
