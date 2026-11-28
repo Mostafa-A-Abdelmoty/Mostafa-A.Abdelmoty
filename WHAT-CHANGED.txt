@@ -1,0 +1,16 @@
+WHAT CHANGED
+============
+
+1. index.html is now a profile landing page with your existing images/profile.png,
+   name, study specialization, short bio, contact icon links, theme toggle, and
+   More Details -> portfolio.html.
+2. portfolio.html is the previous full portfolio page, retained with its sections.
+3. CSS/base.css now owns shared site tokens, fonts, body defaults and .container.
+4. CSS/landing.css styles only the new index landing page.
+5. CSS/main.css is reorganized to contain the full portfolio layout only.
+6. Existing JS/theme-init.js, JS/interactions.js and CSS/interactions.css are copied
+   from the working V2 bundle without functional changes.
+7. README-SETUP.txt contains the exact per-page paths and old-link replacements.
+
+No original images or internal HTML pages are included in this package. Apply the
+README link changes to your existing visit, training, project and visit-detail pages.
